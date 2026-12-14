@@ -1,0 +1,13 @@
+.top {
+  display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
+  padding: 18px max(4vw, 16px) 0; max-width: calc(1280px + 8vw); margin-inline: auto; position: relative; z-index: 5;
+}
+.top .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 16px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+.top .brand span {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--rule2);
+  font: 600 13px/1 var(--mono); color: var(--sky); background: var(--panel); transition: border-color .3s, box-shadow .3s;
+}
+.top .brand:hover span { border-color: var(--sky); box-shadow: 0 0 16px -2px var(--sky); }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--rule); border-radius: 10px; background: rgba(12, 16, 25, .7); backdrop-filter: blur(8px); }
+.top nav a { text-decoration: none; font: 500 13px/1 var(--mono); color: var(--mute); padding: 9px 12px; border-radius: 6px; transition: background .25s, color .25s; }
+.top nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--c) 14%, transparent); }

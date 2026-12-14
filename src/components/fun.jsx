@@ -1,0 +1,98 @@
+import { useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from '../hooks/motion.js';
+import { skillGroups } from '../data/skills.js';
+import './fun.css';
+
+export const PALETTE = ['sky', 'grape', 'mint', 'sun', 'tang', 'pink', 'teal', 'coral'];
+export const colour = (name) => `var(--${name})`;
+
+const GLYPHS = '01<>/\\{}[]#$%&*+=_-:;';
+
+// Text that decodes from random glyphs into the real string.
+export function useScramble(text, { start = true, delay = 0, speed = 28 } = {}) {
+  const reduce = useReducedMotion();
+  const [out, setOut] = useState(reduce ? text : text.replace(/\S/g, ' '));
+  useEffect(() => {
+    if (reduce) { setOut(text); return; }
+    if (!start) return;
+    let raf = 0;
+    const t0 = performance.now() + delay;
+    const frame = (t) => {
+      const done = Math.max(0, Math.floor((t - t0) / speed));
+      let s = '';
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === ' ') s += ' ';
+        else if (i < done) s += text[i];
+        else if (t < t0 + i * 6) s += ' ';
+        else s += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      setOut(s);
+      if (done < text.length) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [text, start, delay, speed, reduce]);
+  return out;
+}
+
+// Types `text` one character at a time, with a blinking caret.
+export function Typed({ text, delay = 0, className = '' }) {
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(reduce ? text.length : 0);
+  useEffect(() => {
+    if (reduce) return;
+    let i = 0, timer = setTimeout(function step() {
+      i++; setN(i);
+      if (i < text.length) timer = setTimeout(step, 45 + Math.random() * 40);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [text, delay, reduce]);
+  return <span className={`typed ${className}`}>{text.slice(0, n)}<i className="caret" aria-hidden="true" /></span>;
+}
+
+// Moves a soft light to follow the pointer inside an element (sets --x and --y).
+export function useSpotlight() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia('(pointer: fine)').matches) return;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${e.clientX - r.left}px`);
+      el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    };
+    el.addEventListener('mousemove', move);
+    return () => el.removeEventListener('mousemove', move);
+  }, []);
+  return ref;
+}
+
+// Section heading: a path-style label, a heavy title, and a rule that draws across.
+export function Title({ children, path, color = 'sky' }) {
+  const [ref, seen] = useInView();
+  const reduce = useReducedMotion();
+  const label = useScramble(path || '', { start: seen, speed: 22 });
+  return (
+    <div className={`stitle${seen || reduce ? ' in' : ''}`} ref={ref} style={{ '--c': colour(color) }}>
+      {path && <p className="spath" aria-hidden="true">{label}</p>}
+      <h2>{children}</h2>
+      <span className="srule" aria-hidden="true" />
+    </div>
+  );
+}
+
+// A slow ticker of the stack, in monospace, coloured by group.
+export function StackTicker() {
+  const all = skillGroups.flatMap((g) => g.items.map((s) => ({ s, c: g.color })));
+  return (
+    <div className="ticker" aria-label="Skills">
+      <div className="ttrack">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1}>
+            {all.map(({ s, c }) => <li key={s} style={{ '--c': colour(c) }}>{s}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}

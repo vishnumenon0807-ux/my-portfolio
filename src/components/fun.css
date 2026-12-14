@@ -1,0 +1,20 @@
+/* typed command + caret */
+.typed { font-family: var(--mono); }
+.caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--sky); animation: blink 1s steps(1) infinite; }
+
+/* section titles */
+.stitle { margin-bottom: 8px; }
+.spath { font: 500 13px/1 var(--mono); color: var(--c); margin: 0 0 14px; min-height: 13px; white-space: pre; }
+.stitle h2 { color: var(--ink); }
+.srule { display: block; height: 1px; margin-top: 22px; background: linear-gradient(90deg, var(--c), var(--rule) 40%, transparent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease) .15s; }
+.stitle.in .srule { transform: none; }
+
+/* stack ticker */
+.ticker { overflow: hidden; border-block: 1px solid var(--rule); background: rgba(12, 16, 25, .7); padding: 14px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ttrack { display: flex; width: max-content; animation: tick 60s linear infinite; }
+.ticker:hover .ttrack { animation-play-state: paused; }
+.ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.ticker li { font: 500 14px/1 var(--mono); color: var(--mute); padding: 0 18px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.ticker li::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.ticker li:hover { color: var(--ink); }
+@keyframes tick { to { transform: translateX(-50%); } }

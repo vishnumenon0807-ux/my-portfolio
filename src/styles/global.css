@@ -1,0 +1,130 @@
+/* Bold and technical: dark engineering canvas with a fine grid,
+   thin-bordered panels, tight heavy type, monospace for data,
+   and one accent colour per project used as light, not fill. */
+:root {
+  color-scheme: dark;
+  --bg: #07090F;
+  --panel: #0C1019;
+  --card: #0E131D;
+  --ink: #E8ECF4;
+  --mute: #8A93A6;
+  --dim: #5B6477;
+  --rule: #1D2432;
+  --rule2: #2A3344;
+  --on: #07090F;
+
+  /* accent spectrum (names kept so the data files stay the same) */
+  --coral: #F87171;
+  --sun: #FBBF24;
+  --mint: #34D399;
+  --sky: #22D3EE;
+  --grape: #A78BFA;
+  --pink: #F472B6;
+  --tang: #FB923C;
+  --teal: #2DD4BF;
+
+  --acc: var(--sky);
+  --alert: #FF5A4A;
+  --tint: 10%;
+
+  --display: "Geist", "Inter", system-ui, sans-serif;
+  --sans: "Geist", "Inter", system-ui, sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --boing: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: clip;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(167, 139, 250, .10), transparent 70%),
+    radial-gradient(800px 500px at 0% 10%, rgba(34, 211, 238, .08), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--bg);
+}
+::selection { background: var(--sky); color: var(--on); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -.045em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(40px, 5.6vw, 80px); }
+h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -.03em; line-height: 1.1; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+
+.mono { font-family: var(--mono); }
+.band { padding-block: clamp(40px, 6vw, 88px); padding-inline: max(4vw, 16px); }
+.wrap { max-width: 1280px; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.note { font: 12.5px/1.5 var(--mono); color: var(--dim); margin: 10px 0 0; }
+.cap { font: 500 12.5px/1.4 var(--mono); color: var(--mute); margin: 0 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* panels: thin border, corner ticks, faint glow in their accent */
+.tile {
+  --c: var(--sky);
+  position: relative; border: 1px solid var(--rule); border-radius: 10px; background: var(--card);
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.tile::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 10px; pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 14px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 1px 14px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 14px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 1px 14px no-repeat;
+  opacity: .8;
+}
+.tinted { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--tint), var(--card)), var(--card) 70%); }
+.solid { background: var(--c); color: var(--on); border-color: var(--c); }
+.solid .cap { color: inherit; opacity: .7; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--sky); border-radius: 8px; background: var(--sky); color: var(--on);
+  font: 600 14.5px/1 var(--mono); text-decoration: none; cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s, box-shadow .3s, transform .25s var(--ease);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule2); }
+.btn:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 20%, transparent), 0 8px 30px -8px color-mix(in srgb, var(--sky) 60%, transparent); transform: translateY(-1px); }
+.btn.ghost:hover { border-color: var(--sky); color: var(--sky); }
+.btn:disabled { opacity: .4; cursor: default; transform: none; box-shadow: none; }
+
+.chip {
+  min-height: 38px; padding: 0 12px; border: 1px solid var(--rule2); border-radius: 6px; background: transparent;
+  color: var(--ink); font: 500 12.5px/1 var(--mono); cursor: pointer; transition: background .25s, color .25s, border-color .25s;
+}
+.chip:hover { border-color: var(--mute); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on); border-color: var(--ink); }
+
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.stack li { font: 500 12px/1.4 var(--mono); padding: 3px 8px; border: 1px solid var(--rule2); border-radius: 4px; color: var(--mute); }
+
+/* reveal on scroll */
+.js .rv { opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity .8s ease, transform .9s var(--ease), filter .8s ease; transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; filter: none; }
+
+#prog {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 30; pointer-events: none;
+  background: linear-gradient(90deg, var(--sky), var(--grape), var(--pink));
+  transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 12px var(--sky);
+}
+
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fadeo { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes dash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ripple { from { transform: scale(.7); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes slide { from { opacity: 0; transform: translateX(24px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+
+@media (max-width: 900px) {
+  .grid > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

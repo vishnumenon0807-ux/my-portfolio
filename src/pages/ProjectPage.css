@@ -1,0 +1,25 @@
+.ppage { padding-top: clamp(20px, 3vw, 36px); }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; font: 500 13px/1 var(--mono); text-decoration: none;
+  padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule2); color: var(--mute); background: var(--panel);
+  transition: color .25s, border-color .25s;
+}
+.back:hover { color: var(--c); border-color: var(--c); }
+
+.phead .ptext { grid-column: span 5; align-self: start; animation: rise .9s var(--ease) .05s both; background: var(--panel); }
+.phead .demo { grid-column: span 7; animation: rise .9s var(--ease) .2s both; }
+.ptext h1 { font-size: clamp(32px, 3.8vw, 54px); line-height: .98; letter-spacing: -.05em; }
+.pfig { margin: 22px 0 4px; font-family: var(--mono); }
+.pfig span { display: block; font-size: clamp(30px, 3vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--c); text-shadow: 0 0 30px color-mix(in srgb, var(--c) 45%, transparent); }
+.pfig small { font-size: 12.5px; color: var(--mute); }
+.pfig.alarm span { color: var(--alert); }
+.pts { margin: 16px 0 22px; padding-left: 1.2em; color: #C3CAD8; }
+.pts li { margin-bottom: 10px; }
+.pts li::marker { color: var(--c); }
+
+.pnav { margin-top: 14px; }
+.pn-wrap { display: flex; }
+.pn { flex: 1; display: block; text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.pn:hover, .pn:focus-visible { border-color: var(--c); transform: translateY(-2px); }
+.pn b { display: block; font: 700 clamp(18px, 2vw, 24px)/1.15 var(--display); letter-spacing: -.03em; }
+.pn.next { text-align: right; }

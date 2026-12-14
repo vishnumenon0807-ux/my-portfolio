@@ -1,0 +1,33 @@
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cg { margin-top: 30px; }
+.feat {
+  grid-column: 1 / 8; grid-row: span 2; display: grid; gap: 20px; align-content: space-between;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--a), var(--sky), var(--grape), var(--pink), var(--sun), var(--mint), var(--sky)) border-box;
+  animation: spin 8s linear infinite;
+}
+.feat::after { display: none; }
+@keyframes spin { to { --a: 360deg; } }
+.feat h3 { font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -.045em; line-height: 1; }
+.feat p { margin: 10px 0 0; color: #AEB6C6; }
+.feat .issuer { font: 500 12.5px var(--mono); color: var(--grape); margin: 0 0 14px; }
+.feat .inner { border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; background: var(--panel); }
+.segs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; }
+.segs i { height: 4px; border-radius: 2px; box-shadow: 0 0 10px currentColor; }
+.js .segs i { transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--ease); }
+.segs i:nth-child(2) { transition-delay: .15s; }
+.segs i:nth-child(3) { transition-delay: .3s; }
+.segs i:nth-child(4) { transition-delay: .45s; }
+.segs i:nth-child(5) { transition-delay: .6s; }
+.js .segs.in i { transform: none; }
+.courses { margin: 0; padding-left: 1.6em; font-size: 14.5px; color: #C3CAD8; }
+.courses li { margin-bottom: 4px; }
+.courses li::marker { font: 500 12px var(--mono); color: var(--dim); }
+
+.ctile .issuer { font: 600 12.5px var(--mono); color: var(--c); margin: 0 0 14px; }
+.ctile ul { list-style: none; margin: 0; padding: 0; }
+.ctile li { font: 600 16px/1.35 var(--sans); letter-spacing: -.01em; padding: 10px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ctile li:first-child { border-top: 0; padding-top: 0; }
+.ctile li span { font: 500 12px var(--mono); color: var(--dim); white-space: nowrap; }
