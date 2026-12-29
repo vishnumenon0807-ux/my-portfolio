@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useInView, useReducedMotion } from '../hooks/motion.js';
+import { useInView, useMagnetic, useReducedMotion } from '../hooks/motion.js';
 import { splitNumber } from '../lib/numbers.js';
 
 // Slides its children up and fades them in the first time they scroll into view.
-export function Reveal({ as: Tag = 'div', delay = 0, className = '', style, children, ...rest }) {
+// `index` staggers siblings: each one waits `step` seconds longer than the one before.
+export function Reveal({ as: Tag = 'div', delay = 0, index = 0, step = 0.08, className = '', style, children, ...rest }) {
   const reduce = useReducedMotion();
   const [ref, seen] = useInView();
+  const d = delay + Math.min(index, 8) * step;
   return (
-    <Tag ref={ref} className={`rv${seen || reduce ? ' in' : ''} ${className}`} style={{ ...style, '--d': `${delay}s` }} {...rest}>
+    <Tag ref={ref} className={`rv${seen || reduce ? ' in' : ''} ${className}`} style={{ ...style, '--d': `${d}s` }} {...rest}>
       {children}
     </Tag>
   );
@@ -50,6 +52,21 @@ export function Meter({ label, value, pct, hot = false }) {
       <span>{label}</span>
       <div className="tr"><i className={hot ? 'hot' : ''} style={{ width: on ? `${pct}%` : '0%' }} /></div>
       <b><CountUp text={value} start={on} /></b>
+    </div>
+  );
+}
+
+// A link or button that leans toward the pointer and presses in when clicked.
+export function Magnetic({ as: Tag = 'a', strength = 0.25, className = 'btn', children, ...rest }) {
+  const ref = useMagnetic(strength);
+  return <Tag ref={ref} className={className} {...rest}>{children}</Tag>;
+}
+
+// Status message at the bottom of the screen; screen readers hear it too.
+export function Toast({ text }) {
+  return (
+    <div className={`toast${text ? ' show' : ''}`} role="status" aria-live="polite">
+      {text && <><i aria-hidden="true" />{text}</>}
     </div>
   );
 }

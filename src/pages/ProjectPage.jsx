@@ -30,10 +30,10 @@ export default function ProjectPage() {
         <div className="wrap">
           <Link to={{ pathname: '/', hash: '#projects' }} className="back">← cd ~/projects</Link>
           <div className="grid phead">
-            <div className="tile ptext" style={{ '--c': colour(p.color), ...(Demo ? {} : { gridColumn: "1 / -1" }) }}>
+            <div className="tile ptext" data-tilt="3" style={{ '--c': colour(p.color), ...(Demo ? {} : { gridColumn: "1 / -1" }) }}>
               <p className="cap">{p.kind}</p>
-              <h1>{p.title}</h1>
-              <div className={`pfig${p.trace.spike ? ' alarm' : ''}`}>
+              <h1 className="z2">{p.title}</h1>
+              <div className={`pfig z3${p.trace.spike ? ' alarm' : ''}`}>
                 <span>{p.metric.value}</span>
                 <small>{p.metric.label}</small>
               </div>
@@ -49,15 +49,15 @@ export default function ProjectPage() {
           </div>
           <nav className="grid pnav" aria-label="More projects">
             <Reveal className="pn-wrap" style={{ gridColumn: 'span 6' }}>
-              <Link to={`/projects/${prev.slug}`} className="tile pn" style={{ '--c': colour(prev.color) }}>
+              <Link to={`/projects/${prev.slug}`} className="tile pn" style={{ '--c': colour(prev.color) }} data-tilt="7">
                 <span className="cap">Previous</span>
-                <b>{prev.title}</b>
+                <b className="z2">{prev.title}</b>
               </Link>
             </Reveal>
             <Reveal className="pn-wrap" delay={0.1} style={{ gridColumn: 'span 6' }}>
-              <Link to={`/projects/${next.slug}`} className="tile pn next" style={{ '--c': colour(next.color) }}>
+              <Link to={`/projects/${next.slug}`} className="tile pn next" style={{ '--c': colour(next.color) }} data-tilt="7">
                 <span className="cap">Next</span>
-                <b>{next.title}</b>
+                <b className="z2">{next.title}</b>
               </Link>
             </Reveal>
           </nav>

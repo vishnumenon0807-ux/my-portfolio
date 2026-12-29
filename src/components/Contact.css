@@ -1,16 +1,31 @@
 .edu { grid-column: 1 / 6; }
 .edu h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 16px; }
-.edu div { border-top: 1px solid var(--rule); padding: 14px 0; color: #AEB6C6; }
+.edu div { border-top: 1px solid var(--rule); padding: 14px 0; color: var(--body); }
 .edu b { display: block; font: 700 17px/1.3 var(--display); letter-spacing: -.02em; color: var(--ink); margin-bottom: 4px; }
-.edu span { font: 500 12.5px var(--mono); color: var(--dim); }
-.contact { grid-column: 6 / 13; background: var(--panel); overflow: hidden; }
-.contact::before { content: ""; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(34, 211, 238, .22), transparent 70%); pointer-events: none; }
+.edu span { font: 500 var(--t-xs) var(--mono); color: var(--dim); }
+.contact { grid-column: 6 / 13; background: var(--panel); overflow: clip; }
+.contact::before { content: ""; position: absolute; right: -140px; top: -140px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--b2) 35%, transparent), transparent 70%); pointer-events: none; }
+.contact::after { content: ""; position: absolute; left: -100px; bottom: -160px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--b1) 22%, transparent), transparent 70%); pointer-events: none; }
 .contact > * { position: relative; }
 .contact .cmd { margin: 0 0 18px; font: 500 13.5px/1.4 var(--mono); }
-.contact .prompt { color: var(--mint); }
 .contact h2 { font-size: clamp(44px, 6vw, 84px); }
-.contact p { max-width: 34em; margin: 14px 0 0; color: #AEB6C6; }
-.mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 22px 0; }
-.mail a { font: 600 clamp(17px, 2.2vw, 24px)/1.2 var(--mono); color: var(--sky); overflow-wrap: anywhere; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.contact p { max-width: 34em; margin: 14px 0 0; color: var(--body); }
+.mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0; }
+
+/* the address underlines from left to right on hover */
+.mail a {
+  font: 600 clamp(17px, 2.2vw, 24px)/1.3 var(--mono); color: var(--ink); overflow-wrap: anywhere; text-decoration: none;
+  background: var(--grad) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--ease), color .3s;
+}
+.mail a:hover, .mail a:focus-visible { background-size: 100% 2px; }
+
+/* copy button: two squares turn into a tick */
+.copy { min-width: 108px; }
+.copy .ic { position: relative; width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; transition: transform .3s var(--spring), border-color .2s; }
+.copy .ic::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; transition: opacity .2s; }
+.copy.done { color: var(--mint); border-color: var(--mint); background: color-mix(in srgb, var(--mint) 10%, transparent); }
+.copy.done .ic { width: 7px; height: 12px; border-width: 0 2px 2px 0; border-radius: 0; transform: rotate(45deg) translate(-1px, -2px); }
+.copy.done .ic::after { opacity: 0; }
+
 .contact .links { display: flex; flex-wrap: wrap; gap: 10px; }
-.foot { font: 500 12.5px var(--mono); color: var(--dim); margin: 24px auto 0; }
+.foot { font: 500 var(--t-xs) var(--mono); color: var(--dim); margin: 24px auto 0; }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from '../hooks/motion.js';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion, useScrollCallback, useScrollProgress } from '../hooks/motion.js';
 import { skillGroups } from '../data/skills.js';
 import './fun.css';
 
@@ -67,26 +67,49 @@ export function useSpotlight() {
   return ref;
 }
 
-// Section heading: a path-style label, a heavy title, and a rule that draws across.
-export function Title({ children, path, color = 'sky' }) {
+// Section heading: a path-style label, a heavy title whose words rise in one
+// after another, an optional one-line intro, and a rule that draws across as
+// you scroll through the section.
+export function Title({ children, path, lead, color = 'sky' }) {
   const [ref, seen] = useInView();
+  const scrollRef = useScrollProgress();
   const reduce = useReducedMotion();
   const label = useScramble(path || '', { start: seen, speed: 22 });
+  const words = String(children).split(' ');
   return (
-    <div className={`stitle${seen || reduce ? ' in' : ''}`} ref={ref} style={{ '--c': colour(color) }}>
-      {path && <p className="spath" aria-hidden="true">{label}</p>}
-      <h2>{children}</h2>
+    <div className={`stitle${seen || reduce ? ' in' : ''}`} ref={scrollRef} style={{ '--c': colour(color) }}>
+      <div ref={ref}>
+        {path && <p className="spath" aria-hidden="true">{label}</p>}
+        <h2 aria-label={String(children)}>
+          {words.map((w, i) => (
+            <Fragment key={i}>
+              <span className="w" aria-hidden="true"><span style={{ '--i': i }}>{w}</span></span>
+              {i < words.length - 1 ? ' ' : null}
+            </Fragment>
+          ))}
+        </h2>
+        {lead && <p className="slead">{lead}</p>}
+      </div>
       <span className="srule" aria-hidden="true" />
     </div>
   );
 }
 
-// A slow ticker of the stack, in monospace, coloured by group.
+// A slow ticker of the stack. It also moves with the page: scroll down and it
+// runs faster to the left, scroll up and it runs back.
 export function StackTicker() {
   const all = skillGroups.flatMap((g) => g.items.map((s) => ({ s, c: g.color })));
+  const track = useRef(null);
+  const reduce = useReducedMotion();
+  useScrollCallback(() => {
+    const el = track.current;
+    if (!el || reduce) return;
+    const half = el.scrollWidth / 2 || 1;
+    el.style.setProperty('--shift', ((window.scrollY * 0.35) % half).toFixed(1));
+  }, [reduce]);
   return (
     <div className="ticker" aria-label="Skills">
-      <div className="ttrack">
+      <div className="ttrack" ref={track}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1}>
             {all.map(({ s, c }) => <li key={s} style={{ '--c': colour(c) }}>{s}</li>)}

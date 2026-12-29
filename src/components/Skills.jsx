@@ -15,11 +15,12 @@ export default function Skills() {
   return (
     <section className="band" id="skills" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <Title path="~/vishnu/stack" color="mint">Skills</Title>
+        <Title path="~/vishnu/stack" color="mint" lead="What I work with, tied to where I used it.">Skills</Title>
         <div className="grid sk">
-          <Reveal className="tile skintro">
-            <p>Pick a project to light up what it used, or pick a skill to see where it shows up.</p>
-            <div className="plist" role="group" aria-label="Projects">
+          <Reveal className="tile skintro" data-tilt="4">
+            <p className="hint z2">Pick a project or a skill</p>
+            <p>A project lights up the skills it used. A skill lights up the projects that used it.</p>
+            <div className="plist z1" role="group" aria-label="Projects">
               {projects.map((p, i) => (
                 <button key={p.slug} style={{ '--c': colour(p.color) }} aria-pressed={projectOn(p, i)} onClick={() => setSel({ type: 'project', value: i })}>{p.short}</button>
               ))}
@@ -27,9 +28,9 @@ export default function Skills() {
           </Reveal>
           <div className="groups">
             {skillGroups.map((g, gi) => (
-              <Reveal key={g.name} className="tile grp" delay={gi * 0.07} style={{ '--c': colour(g.color) }}>
-                <h3>{g.name}</h3>
-                <div className="tags">
+              <Reveal key={g.name} className="tile grp" index={gi + 1} step={0.07} style={{ '--c': colour(g.color) }} data-tilt="7">
+                <h3 className="z2">{g.name}</h3>
+                <div className="tags z1">
                   {g.items.map((s) => {
                     const on = activeSkills.includes(s);
                     return (

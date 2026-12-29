@@ -9,7 +9,7 @@ export const profile = {
   studyYears: '2024–2028',
   location: 'Coimbatore, Tamil Nadu',
   email: 'vishnumenon0807@gmail.com',
-  linkedin: 'https://linkedin.com/in/vishnu-menon',
+  linkedin: 'https://www.linkedin.com/in/vishnu-menon-2b7243332/',
   github: 'https://github.com/vishnumenon0807-ux',
   // File lives in /public. Delete this line to hide the download button.
   resume: 'Vishnu_Menon_Resume.pdf',

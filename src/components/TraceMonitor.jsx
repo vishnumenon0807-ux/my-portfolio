@@ -7,6 +7,7 @@ import { colour } from './fun.jsx';
 
 // One live trace per project, drawn on canvas. The Resource Monitor's trace
 // throws an anomaly spike every few seconds, marked in the alert colour.
+// Each trace is drawn in its project's colour and gets brighter when you point at it.
 export default function TraceMonitor() {
   const reduce = useReducedMotion();
   const panel = useRef(null);
@@ -62,10 +63,11 @@ export default function TraceMonitor() {
       c.beginPath();
       s.vals.forEach((v, i) => (i ? c.lineTo(i * dx, y(v)) : c.moveTo(0, y(v))));
       c.lineTo(w, h); c.lineTo(0, h); c.closePath();
-      c.globalAlpha = hot ? 0.35 : 0.18; c.fillStyle = s.col; c.fill(); c.globalAlpha = 1;
+      const col = s.col;
+      c.globalAlpha = hot ? 0.38 : 0.16; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
       c.beginPath();
       s.vals.forEach((v, i) => (i ? c.lineTo(i * dx, y(v)) : c.moveTo(0, y(v))));
-      c.strokeStyle = s.col; c.lineWidth = hot ? 3.2 : 2.2; c.lineJoin = 'round';
+      c.strokeStyle = col; c.lineWidth = hot ? 3 : 2; c.lineJoin = 'round';
       c.stroke();
       s.flags.forEach((f, i) => {
         if (!f) return;
@@ -109,10 +111,10 @@ export default function TraceMonitor() {
     <section className="tile mon" ref={panel} aria-label="Projects as live traces">
       <header>
         <strong>
-          <span className="dots" aria-hidden="true"><i style={{ background: colour('coral') }} /><i style={{ background: colour('sun') }} /><i style={{ background: colour('mint') }} /></span>
+          <span className="dots" aria-hidden="true"><i /><i /><i /></span>
           <i className="live" aria-hidden="true" />Six projects running
         </strong>
-        <span>Click a line to open it</span>
+        <span>Point at a line, click to open</span>
       </header>
       {projects.map((p, i) => (
         <Link

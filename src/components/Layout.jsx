@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile.js';
-import { PALETTE, colour } from './fun.jsx';
+import { useTiltAll } from '../hooks/motion.js';
+import GridField from './GridField.jsx';
 import './Layout.css';
 
 const sections = [
@@ -44,18 +45,57 @@ function ScrollProgress() {
   return <div id="prog" ref={bar} aria-hidden="true" />;
 }
 
+// Scroll-linked nav: works out which section is on screen and moves a pill under its link.
+function useActiveSection() {
+  const { pathname } = useLocation();
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    if (pathname !== '/') { setActive(''); return undefined; }
+    const els = sections.map(([id]) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    els.forEach((el) => io.observe(el));
+    const top = () => { if (window.scrollY < window.innerHeight * 0.4) setActive(''); };
+    window.addEventListener('scroll', top, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener('scroll', top); };
+  }, [pathname]);
+  return active;
+}
+
+function Nav() {
+  const active = useActiveSection();
+  const nav = useRef(null);
+  const [pill, setPill] = useState(null);
+  useEffect(() => {
+    const place = () => {
+      const a = nav.current?.querySelector(`[data-id="${active}"]`);
+      setPill(a ? { left: a.offsetLeft, width: a.offsetWidth } : null);
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
+  return (
+    <nav aria-label="Sections" ref={nav}>
+      <span className={`pill${pill ? ' on' : ''}`} style={pill ? { transform: `translateX(${pill.left}px)`, width: pill.width } : undefined} aria-hidden="true" />
+      {sections.map(([id, label]) => (
+        <Link key={id} data-id={id} to={{ pathname: '/', hash: `#${id}` }} aria-current={active === id ? 'location' : undefined}>{label}</Link>
+      ))}
+    </nav>
+  );
+}
+
 export default function Layout() {
+  useTiltAll();
   return (
     <>
+      <GridField />
       <ScrollManager />
       <ScrollProgress />
       <div className="top">
         <Link to="/" className="brand"><span>vm</span>{profile.name}</Link>
-        <nav aria-label="Sections">
-          {sections.map(([id, label], i) => (
-            <Link key={id} to={{ pathname: '/', hash: `#${id}` }} style={{ '--c': colour(PALETTE[(i * 2 + 1) % PALETTE.length]) }}>{label}</Link>
-          ))}
-        </nav>
+        <Nav />
       </div>
       <Outlet />
     </>
