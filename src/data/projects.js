@@ -66,7 +66,7 @@ export const projects = [
     },
     repo: 'https://github.com/vishnumenon0807-ux/twiggy-genie',
     live: 'https://twiggy-genie-ten.vercel.app',
-    demo: null,
+    demo: 'genie',
     span: 5,
   },
   {
@@ -117,7 +117,7 @@ export const projects = [
       note: 'The contract cannot protect an owner who approves everything. In that worst case the loss went from 70 to 160.',
     },
     repo: 'https://github.com/vishnumenon0807-ux/guarded-agent-wallet',
-    demo: null,
+    demo: 'wallet',
     span: 7,
   },
   {
@@ -143,7 +143,7 @@ export const projects = [
       note: 'Logging every request separately competed with serving them. The writer now collects for 250 ms and saves one batch.',
     },
     repo: 'https://github.com/vishnumenon0807-ux/Modelgate',
-    demo: null,
+    demo: 'modelgate',
     span: 7,
   },
   {
@@ -245,7 +245,7 @@ export const projects = [
       note: 'Rules make mistakes too. If a misspelling is the most common one, they suggest turning Calcutta into Calcuta, so a person confirms every merge.',
     },
     repo: 'https://github.com/vishnumenon0807-ux/csv-cleaning-agent',
-    demo: null,
+    demo: 'cleaner',
     span: 4,
   },
   {

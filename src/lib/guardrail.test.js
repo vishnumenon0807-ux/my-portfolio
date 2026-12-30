@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkQuery } from './guardrail.js';
+import { checkQuery, treeOf } from './guardrail.js';
 import { splitNumber } from './numbers.js';
 
 describe('checkQuery', () => {
@@ -47,5 +47,20 @@ describe('splitNumber', () => {
 
   it('returns null when there is no trailing number', () => {
     expect(splitNumber('none')).toBeNull();
+  });
+});
+
+describe('treeOf', () => {
+  it('marks a DELETE hidden inside a WITH', () => {
+    const t = treeOf('WITH gone AS (DELETE FROM orders RETURNING id) SELECT * FROM gone LIMIT 10;');
+    expect(t[0].label).toBe('SELECT');
+    const bad = t.filter((n) => n.bad);
+    expect(bad.map((n) => n.label)).toEqual(['DELETE']);
+    expect(bad[0].depth).toBe(2);
+  });
+  it('marks nothing in an allowed query, and copes with half-typed ones', () => {
+    expect(treeOf('SELECT name FROM customers LIMIT 5').some((n) => n.bad)).toBe(false);
+    expect(treeOf('')).toEqual([]);
+    expect(() => treeOf('SELECT (((( FROM ) ) )) , JOIN')).not.toThrow();
   });
 });

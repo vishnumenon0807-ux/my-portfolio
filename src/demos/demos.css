@@ -55,7 +55,7 @@ textarea.field { font-size: 14px; line-height: 1.5; min-height: 124px; resize: v
 .users { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
 .users li { display: flex; justify-content: space-between; gap: 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
 .users li span { white-space: nowrap; font: 13px var(--mono); }
-.users li.back { animation: back 1.2s ease; }
+.users li.rejoined { animation: back 1.2s ease; }
 @keyframes back { from { background: color-mix(in srgb, var(--acc) 20%, var(--bg)); } }
 .dot, .hb { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); margin-right: 9px; vertical-align: 1px; animation: blink 2s infinite; }
 .hb { animation-duration: 1.4s; }

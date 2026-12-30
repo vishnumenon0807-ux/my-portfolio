@@ -20,7 +20,7 @@ function Card({ p, lead }) {
       <h3 className="z2">{p.title}</h3>
       <p className="z1">{p.summary}</p>
       <ul className="stack z1">{p.stack.map((s, i) => <li key={s} className="st" style={{ '--i': i }}>{s}</li>)}</ul>
-      <span className="open z2">{p.demo ? 'Open project and demo' : p.live ? 'Open project and live app' : 'Open project'}<i aria-hidden="true">→</i></span>
+      <span className="open z2">{p.live ? 'Open project and live app' : p.demo ? 'Open project and demo' : 'Open project'}<i aria-hidden="true">→</i></span>
     </Link>
   );
 }
