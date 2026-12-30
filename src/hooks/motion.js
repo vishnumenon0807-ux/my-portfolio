@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useView } from './view.js';
 
 const query = '(prefers-reduced-motion: reduce)';
 
@@ -51,6 +52,13 @@ export function useSize() {
   return [ref, size];
 }
 
+// True when depth effects (tilt, parallax, magnetic buttons) should be off:
+// the visitor wants less motion, or is on the 2D version.
+function useStill() {
+  const reduce = useReducedMotion();
+  return useView() === '2d' || reduce;
+}
+
 // One shared scroll listener for every scroll-linked element on the page.
 const scrollSubs = new Set();
 let scrollQueued = false;
@@ -82,11 +90,11 @@ function subscribeScroll(fn) {
 // Pass `mode: 'leave'` for 0 at the page top and 1 once the element has scrolled away.
 export function useScrollProgress({ mode = 'through' } = {}) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const still = useStill();
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce) return undefined;
-    return subscribeScroll(() => {
+    if (!el || still) return undefined;
+    const stop = subscribeScroll(() => {
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const p = mode === 'leave'
@@ -94,7 +102,8 @@ export function useScrollProgress({ mode = 'through' } = {}) {
         : (vh - r.top) / Math.max(1, vh + r.height);
       el.style.setProperty('--sp', Math.min(1, Math.max(0, p)).toFixed(4));
     });
-  }, [reduce, mode]);
+    return () => { stop(); el.style.removeProperty('--sp'); };
+  }, [still, mode]);
   return ref;
 }
 
@@ -106,10 +115,10 @@ export function useScrollCallback(fn, deps = []) {
 // Micro-interaction: the element leans toward the pointer while it hovers nearby.
 export function useMagnetic(strength = 0.25) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const still = useStill();
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    if (!el || still || !window.matchMedia('(pointer: fine)').matches) return undefined;
     const move = (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', `${(e.clientX - (r.left + r.width / 2)) * strength}px`);
@@ -119,7 +128,7 @@ export function useMagnetic(strength = 0.25) {
     el.addEventListener('mousemove', move);
     el.addEventListener('mouseleave', leave);
     return () => { el.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', leave); };
-  }, [reduce, strength]);
+  }, [still, strength]);
   return ref;
 }
 
@@ -130,9 +139,9 @@ export function useMagnetic(strength = 0.25) {
 // Also writes --mx, --my (-1 to 1, eased) on <html> so backgrounds and titles
 // anywhere on the site can drift with the pointer. Mounted once, in Layout.
 export function useTiltAll() {
-  const reduce = useReducedMotion();
+  const still = useStill();
   useEffect(() => {
-    if (reduce || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    if (still || !window.matchMedia('(pointer: fine)').matches) return undefined;
     const root = document.documentElement;
     let current = null;
     const reset = (el) => {
@@ -179,21 +188,23 @@ export function useTiltAll() {
     window.addEventListener('blur', out);
     return () => {
       cancelAnimationFrame(raf);
+      if (current) reset(current);
+      ['--mx', '--my'].forEach((v) => root.style.removeProperty(v));
       document.removeEventListener('pointermove', move);
       root.removeEventListener('pointerleave', out);
       window.removeEventListener('blur', out);
     };
-  }, [reduce]);
+  }, [still]);
 }
 
 // Pointer parallax for a whole section: writes --px and --py (-1 to 1), eased,
 // so layers inside can move by different amounts and look like they sit at different depths.
 export function usePointerDepth() {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const still = useStill();
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduce || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    if (!el || still || !window.matchMedia('(pointer: fine)').matches) return undefined;
     const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
     let raf = 0;
     const step = () => {
@@ -213,7 +224,7 @@ export function usePointerDepth() {
     const leave = () => { target.x = 0; target.y = 0; kick(); };
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
-  }, [reduce]);
+    return () => { cancelAnimationFrame(raf); ['--px', '--py'].forEach((v) => el.style.removeProperty(v)); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+  }, [still]);
   return ref;
 }

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import * as THREE from 'three';
 import { projects } from '../data/projects.js';
 import { useReducedMotion } from '../hooks/motion.js';
+import { lagMeter, setView } from '../hooks/view.js';
 import { builders, fallback } from './objects.js';
 
 // The 3D environment behind every page: a moving grid valley with hills on both
@@ -108,7 +109,8 @@ export default function World() {
     try {
       renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'low-power' });
     } catch (err) {
-      console.warn('3D background disabled:', err); // the still CSS grid stays
+      console.warn('3D background disabled:', err);
+      setView('2d', { save: false }); // no WebGL here
       return undefined;
     }
     renderer.setClearColor(0x000000, 0);
@@ -277,7 +279,10 @@ export default function World() {
       redraw.current();
     } else {
       let last = performance.now(), t = 4;
+      const lagging = lagMeter();
+      let told = false;
       const loop = (now) => {
+        if (!told && lagging(now - last)) { told = true; window.dispatchEvent(new Event('view:lag')); }
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         if (!document.hidden) { t += dt; draw(t, dt); }
@@ -301,6 +306,7 @@ export default function World() {
       cv.removeEventListener('webglcontextlost', lost);
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
       renderer.dispose();
+      html.classList.remove('gl');
     };
   }, [reduce]);
 

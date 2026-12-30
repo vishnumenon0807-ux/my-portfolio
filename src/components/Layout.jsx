@@ -2,11 +2,17 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile.js';
 import { useTiltAll } from '../hooks/motion.js';
+import { setView, useView } from '../hooks/view.js';
+import { FlatBackground, LagPrompt, ViewSwitch } from './ViewSwitch.jsx';
 import Terminal from './Terminal.jsx';
 import './Layout.css';
 
-// The 3D background loads on its own after the page shows. If it can't load, the site works without it.
-const World = lazy(() => import('../world/World.jsx').catch(() => ({ default: () => null })));
+// The 3D background loads on its own after the page shows. If it can't load, the site uses the 2D one.
+const World = lazy(() => import('../world/World.jsx').catch(() => ({ default: UseFlat })));
+function UseFlat() {
+  useEffect(() => setView('2d', { save: false }), []);
+  return null;
+}
 
 const sections = [
   ['projects', 'Projects'],
@@ -91,16 +97,18 @@ function Nav() {
 
 export default function Layout() {
   useTiltAll();
+  const view = useView();
   return (
     <>
-      <Suspense fallback={null}><World /></Suspense>
+      {view === '2d' ? <FlatBackground /> : <Suspense fallback={null}><World /></Suspense>}
       <ScrollManager />
       <ScrollProgress />
       <div className="top">
         <Link to="/" className="brand"><span>vm</span>{profile.name}</Link>
-        <Nav />
+        <div className="top-end"><Nav /><ViewSwitch /></div>
       </div>
       <Outlet />
+      <LagPrompt />
       <Terminal />
     </>
   );

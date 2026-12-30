@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { projects } from '../data/projects.js';
 import { skillGroups } from '../data/skills.js';
+import { ART } from '../components/ProjectArt.jsx';
 import { COMMANDS, complete, matchProject, run } from './terminal.js';
 
 describe('terminal', () => {
@@ -51,4 +52,8 @@ describe('project data', () => {
     projects.forEach((p) => { row += p.span; expect(row).toBeLessThanOrEqual(12); if (row === 12) row = 0; });
     expect(row).toBe(0);
   });
+});
+
+it('every project has a drawing for 2D mode', () => {
+  projects.forEach((p) => expect(ART[p.slug], p.slug).toBeTruthy());
 });

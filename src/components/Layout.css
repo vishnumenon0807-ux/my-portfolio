@@ -21,4 +21,4 @@
   transition: transform .45s var(--spring), width .45s var(--spring), opacity .3s;
 }
 .pill.on { opacity: 1; }
-@media (max-width: 600px) { .top { position: relative; top: 0; } .top .brand { display: none; } }
+@media (max-width: 600px) { .top { position: relative; top: 0; } .top .brand { display: none; } .top nav a { padding-inline: 8px; } }

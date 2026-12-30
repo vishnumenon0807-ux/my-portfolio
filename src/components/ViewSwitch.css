@@ -1,0 +1,45 @@
+.top-end { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.vswitch { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--rule); border-radius: 10px; background: rgba(11, 15, 23, .78); }
+.vswitch button { min-width: 38px; padding: 9px 8px; border: 0; border-radius: 6px; background: none; color: var(--mute); font: 500 13px/1 var(--mono); cursor: pointer; transition: color .25s, background .25s; }
+.vswitch button:hover { color: var(--ink); }
+.vswitch button[aria-pressed="true"] { color: var(--on); background: var(--b1); font-weight: 700; }
+
+.lag { position: fixed; z-index: 30; right: 20px; bottom: 20px; width: min(380px, calc(100vw - 32px)); padding: 18px; border: 1px solid var(--rule2); border-radius: 12px; background: var(--card-solid); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); animation: fade .3s ease; }
+.lag p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+.lag b { display: block; color: var(--ink); margin-bottom: 4px; }
+
+/* 2D mode: a flat moving grid, and nothing that is slow to draw */
+.flatbg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.flatbg i {
+  position: absolute; inset: -56px 0 0 -56px; animation: flatgrid 9s linear infinite; will-change: transform;
+  background: linear-gradient(rgba(139, 92, 246, .26) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(34, 211, 238, .17) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+.flatbg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 85% 0%, transparent 20%, rgba(7, 9, 15, .78) 85%); }
+@keyframes flatgrid { to { transform: translate(56px, 56px); } }
+.flat body {
+  background:
+    radial-gradient(900px 560px at 88% -6%, rgba(139, 92, 246, .24), transparent 70%),
+    radial-gradient(700px 480px at -6% 8%, rgba(34, 211, 238, .14), transparent 70%),
+    var(--bg);
+}
+.flat .aurora { display: none; }
+.flat .top .brand, .flat .top nav, .flat .vswitch { background: var(--panel); }
+.flat *, .flat *::backdrop { backdrop-filter: none !important; }
+.flat .tile { background: var(--card-solid); }
+.js.flat .rv { filter: none; transform: translateY(18px); transition: opacity .4s ease, transform .4s ease; }
+.js.flat .rv.in { transform: none; }
+
+/* all pages: no perspective, so panels and titles sit flat */
+.flat .hero > .wrap, .flat .grid, .flat .groups, .flat .stitle { perspective: none; }
+.flat .hero > .wrap > *, .flat .hero > .wrap .hero-r, .flat .stitle h2 { transform: none; }
+
+/* flat drawing of the project, in the gap where 3D shows its object */
+.art { display: block; height: 100%; margin-left: auto; margin-right: 12%; aspect-ratio: 1; fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.art path { stroke-dasharray: 1; animation: artdraw 1.4s var(--ease) backwards; }
+.art .soft { stroke: var(--rule2); }
+.art .fill { fill: color-mix(in srgb, var(--c) 18%, var(--bg)); }
+@keyframes artdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 600px) {
+  .art { margin-inline: auto; }
+  .lag { right: 16px; bottom: 16px; }
+}

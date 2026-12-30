@@ -6,6 +6,8 @@ import { demos } from '../demos/index.js';
 import { Reveal } from '../components/motion.jsx';
 import { colour } from '../components/fun.jsx';
 import BuildNotes, { Flow } from '../components/BuildNotes.jsx';
+import ProjectArt from '../components/ProjectArt.jsx';
+import { useView } from '../hooks/view.js';
 import SkillIcon from '../components/SkillIcon.jsx';
 import Contact from '../components/Contact.jsx';
 import NotFound from './NotFound.jsx';
@@ -14,6 +16,7 @@ import './ProjectPage.css';
 export default function ProjectPage() {
   const { slug } = useParams();
   const p = findProject(slug);
+  const view = useView();
 
   useEffect(() => {
     if (p) document.title = `${p.title} | ${profile.name}`;
@@ -31,8 +34,8 @@ export default function ProjectPage() {
       <main className="band ppage" style={{ '--c': colour(p.color) }}>
         <div className="wrap">
           <Link to={{ pathname: '/', hash: '#projects' }} className="back">← cd ~/projects</Link>
-          {/* open space where the 3D background shows this project's object */}
-          <div className="stage" aria-hidden="true" />
+          {/* open space where the 3D background shows this project's object (2D mode has a drawing) */}
+          <div className="stage" aria-hidden="true">{view === '2d' && <ProjectArt slug={p.slug} key={p.slug} />}</div>
           <div className="grid phead">
             <div className="tile ptext" data-tilt="3" style={{ '--c': colour(p.color) }}>
               <p className="cap">{p.kind}</p>

@@ -27,7 +27,7 @@ All the text lives in `src/data/`, so most updates never touch a component.
 
 To add a project, add an entry to `projects.js` with a new `slug`. It gets a home card, a skills-map button, terminal commands and its own page at `/projects/<slug>`. The first six also get a trace in the hero. Set `demo: null` if it has no demo, and its page shows the `built.flow` diagram there instead. Keep the `span` values adding up to 12 per row (a test checks this).
 
-Its 3D object comes from `src/world/objects.js`: add a builder under the same slug, or it gets a plain default shape.
+Its flat drawing for 2D mode is in `src/components/ProjectArt.jsx`. Its 3D object comes from `src/world/objects.js`: add a builder under the same slug, or it gets a plain default shape.
 
 ## Terminal
 
@@ -64,3 +64,7 @@ Colours are CSS variables at the top of `src/styles/global.css`, with a light an
 The build copies `index.html` to `404.html`, so refreshing on a project page works on Pages.
 
 Other hosts (Netlify, Vercel, Cloudflare Pages) work too: build command `npm run build`, output folder `dist`, and set up a rewrite of all paths to `/index.html`.
+
+## 3D and 2D
+
+The header has a 3D / 2D switch for slower laptops. In 2D the three.js file is never downloaded and tilt, parallax and blur are off; the content is the same. The site offers 2D by itself when the 3D runs under 24 frames a second, and uses it without asking when the browser has no WebGL. The choice is saved in the visitor's browser. The code is in `src/hooks/view.js` and `src/components/ViewSwitch.jsx`.

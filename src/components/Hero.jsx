@@ -1,5 +1,6 @@
 import { profile } from '../data/profile.js';
 import { usePointerDepth, useScrollProgress } from '../hooks/motion.js';
+import { useView } from '../hooks/view.js';
 import TraceMonitor from './TraceMonitor.jsx';
 import { Magnetic } from './motion.jsx';
 import { Typed, useScramble } from './fun.jsx';
@@ -20,6 +21,7 @@ function Name() {
 }
 
 export default function Hero() {
+  const view = useView();
   const base = import.meta.env.BASE_URL;
   // --sp goes 0 to 1 as the hero scrolls away; Hero.css turns it into parallax and fade.
   const ref = useScrollProgress({ mode: 'leave' });
@@ -38,7 +40,7 @@ export default function Hero() {
             {profile.resume && <Magnetic href={`${base}${profile.resume}`} className="btn ghost" download strength={0.15}>Download resume</Magnetic>}
             <Magnetic href="#contact" className="btn ghost" strength={0.15}>Get in touch</Magnetic>
           </div>
-          <p className="hint field-hint">Scroll to fly through, or press ` for the terminal</p>
+          <p className="hint field-hint">{view === '2d' ? 'Scroll to look around' : 'Scroll to fly through'}, or press ` for the terminal</p>
         </div>
         <TraceMonitor />
         <div className="hfacts">
