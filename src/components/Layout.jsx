@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile.js';
 import { useTiltAll } from '../hooks/motion.js';
-import GridField from './GridField.jsx';
+import Terminal from './Terminal.jsx';
 import './Layout.css';
+
+// The 3D background loads on its own after the page shows. If it can't load, the site works without it.
+const World = lazy(() => import('../world/World.jsx').catch(() => ({ default: () => null })));
 
 const sections = [
   ['projects', 'Projects'],
@@ -90,7 +93,7 @@ export default function Layout() {
   useTiltAll();
   return (
     <>
-      <GridField />
+      <Suspense fallback={null}><World /></Suspense>
       <ScrollManager />
       <ScrollProgress />
       <div className="top">
@@ -98,6 +101,7 @@ export default function Layout() {
         <Nav />
       </div>
       <Outlet />
+      <Terminal />
     </>
   );
 }

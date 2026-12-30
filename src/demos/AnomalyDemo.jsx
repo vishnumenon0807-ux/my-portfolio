@@ -68,7 +68,7 @@ export default function AnomalyDemo() {
                     className={anim ? 'popin' : ''}
                     style={{ animationDelay: `${1.1 + k * 0.3}s` }}
                     cx={x(an.i)} cy={y(an.v)} r={k === pick ? 8 : 6}
-                    fill="var(--alert)" stroke="var(--card)" strokeWidth="3"
+                    fill="var(--alert)" stroke="var(--card-solid)" strokeWidth="3"
                   />
                 </g>
               ))}

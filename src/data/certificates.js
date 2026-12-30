@@ -22,6 +22,6 @@ export const featuredCertificate = {
 export const certificateGroups = [
   { issuer: 'IBM', color: 'sky', span: 5, items: [{ name: 'Introduction to Containers with Docker, Kubernetes & OpenShift', date: 'Nov 2026' }] },
   { issuer: 'Udemy', color: 'pink', span: 5, items: [{ name: 'Machine Learning A-Z', date: 'Sep 2026' }, { name: 'The Complete Full-Stack Web Development Bootcamp', date: 'Jun 2026' }] },
-  { issuer: 'DeepLearning.AI', color: 'mint', span: 5, items: [{ name: 'Machine Learning in Production' }] },
+  { issuer: 'DeepLearning.AI', color: 'mint', span: 5, items: [{ name: 'Machine Learning in Production', date: 'Nov 2026' }] },
   { issuer: 'MongoDB', color: 'sun', span: 7, items: [{ name: 'Building RAG Apps' }, { name: 'AI-Powered Search with Vector Search' }, { name: 'Aggregation Fundamentals' }] },
 ];

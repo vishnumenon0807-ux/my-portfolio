@@ -62,7 +62,7 @@ export default function GraphDemo() {
                 const lit = n.gold && hop;
                 return (
                   <g key={id} className={!n.hit && anim && hop ? 'nodein' : undefined} style={{ animationDelay: `${n.gold ? 0.9 : 1.1}s` }} opacity={shown ? 1 : 0.35}>
-                    <rect x={n.x} y={n.y} width={nw} height={nh} rx="4" fill="var(--card)" stroke={lit ? 'var(--c)' : 'var(--ink)'} strokeWidth={lit ? 2.5 : 1.5} strokeDasharray={shown ? undefined : '4 4'} />
+                    <rect x={n.x} y={n.y} width={nw} height={nh} rx="4" fill="var(--card-solid)" stroke={lit ? 'var(--c)' : 'var(--ink)'} strokeWidth={lit ? 2.5 : 1.5} strokeDasharray={shown ? undefined : '4 4'} />
                     <text x={n.x + 10} y={n.y + 21} fontSize="14" fontWeight="600" fill={lit ? 'var(--c)' : 'var(--ink)'}>{n.t}</text>
                     <text x={n.x + 10} y={n.y + 39} fontSize="13" fill="var(--mute)">{n.d}</text>
                   </g>
@@ -71,7 +71,7 @@ export default function GraphDemo() {
               <text x={lx} y={H - 6} fontSize="13" fill="var(--mute)">BM25 results</text>
               <text x={rx} y={H - 6} fontSize="13" fill="var(--mute)">{hop ? 'Pulled in by reference' : 'Not retrieved'}</text>
               {hop && !reduce && (
-                <circle r="5" fill="var(--c)" stroke="var(--card)" strokeWidth="2">
+                <circle r="5" fill="var(--c)" stroke="var(--card-solid)" strokeWidth="2">
                   <animateMotion dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
                     <mpath href={`#${goldId}`} />
                   </animateMotion>
@@ -81,9 +81,9 @@ export default function GraphDemo() {
           </svg>
         )}
       </div>
-      <Meter label="Tuned BM25" value="77%" pct={77} />
-      <Meter label="BM25 + one hop" value="93%" pct={93} hot />
-      <p className="note">Bars: gold-clause coverage on the 30-question benchmark at 10 results.</p>
+      <Meter label="Tuned BM25" value="78%" pct={78} />
+      <Meter label="BM25 + one hop" value="92%" pct={92} hot />
+      <p className="note">Bars: share of the 51 held-out questions with every needed section in the top 10.</p>
     </>
   );
 }

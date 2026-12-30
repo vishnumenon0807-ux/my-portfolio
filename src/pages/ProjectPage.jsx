@@ -5,6 +5,7 @@ import { profile } from '../data/profile.js';
 import { demos } from '../demos/index.js';
 import { Reveal } from '../components/motion.jsx';
 import { colour } from '../components/fun.jsx';
+import BuildNotes, { Flow } from '../components/BuildNotes.jsx';
 import Contact from '../components/Contact.jsx';
 import NotFound from './NotFound.jsx';
 import './ProjectPage.css';
@@ -29,8 +30,10 @@ export default function ProjectPage() {
       <main className="band ppage" style={{ '--c': colour(p.color) }}>
         <div className="wrap">
           <Link to={{ pathname: '/', hash: '#projects' }} className="back">← cd ~/projects</Link>
+          {/* open space where the 3D background shows this project's object */}
+          <div className="stage" aria-hidden="true" />
           <div className="grid phead">
-            <div className="tile ptext" data-tilt="3" style={{ '--c': colour(p.color), ...(Demo ? {} : { gridColumn: "1 / -1" }) }}>
+            <div className="tile ptext" data-tilt="3" style={{ '--c': colour(p.color) }}>
               <p className="cap">{p.kind}</p>
               <h1 className="z2">{p.title}</h1>
               <div className={`pfig z3${p.trace.spike ? ' alarm' : ''}`}>
@@ -39,14 +42,21 @@ export default function ProjectPage() {
               </div>
               <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
               <ul className="pts">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-              {p.repo && <a className="btn" href={p.repo} target="_blank" rel="noreferrer">Code on GitHub</a>}
-            </div>
-            {Demo && (
-              <div className="tile demo" key={p.slug} style={{ '--c': colour(p.color) }}>
-                <Demo />
+              <div className="row">
+                {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Open the live app <span className="arr" aria-hidden="true">↗</span></a>}
+                {p.repo && <a className={`btn${p.live ? ' ghost' : ''}`} href={p.repo} target="_blank" rel="noreferrer">Code on GitHub <span className="arr" aria-hidden="true">↗</span></a>}
               </div>
-            )}
+            </div>
+            <div className="tile demo" key={p.slug} style={{ '--c': colour(p.color) }}>
+              {Demo ? <Demo /> : (
+                <>
+                  <h2 className="flowhead">How it works</h2>
+                  <Flow steps={p.built.flow} column />
+                </>
+              )}
+            </div>
           </div>
+          <BuildNotes built={p.built} showFlow={Boolean(Demo)} key={`${p.slug}-notes`} />
           <nav className="grid pnav" aria-label="More projects">
             <Reveal className="pn-wrap" style={{ gridColumn: 'span 6' }}>
               <Link to={`/projects/${prev.slug}`} className="tile pn" style={{ '--c': colour(prev.color) }} data-tilt="7">

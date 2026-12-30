@@ -20,7 +20,7 @@ function Card({ p, lead }) {
       <h3 className="z2">{p.title}</h3>
       <p className="z1">{p.summary}</p>
       <ul className="stack z1">{p.stack.map((s, i) => <li key={s} className="st" style={{ '--i': i }}>{s}</li>)}</ul>
-      <span className="open z2">{p.demo ? 'Open project and live demo' : 'Open project'}<i aria-hidden="true">→</i></span>
+      <span className="open z2">{p.demo ? 'Open project and demo' : p.live ? 'Open project and live app' : 'Open project'}<i aria-hidden="true">→</i></span>
     </Link>
   );
 }
@@ -29,7 +29,7 @@ export default function ProjectGrid() {
   return (
     <section id="projects" className="band">
       <div className="wrap">
-        <Title path="~/vishnu/projects" color="sky" lead="Six things I built, each with the number that shows whether it works. Most have a demo you can try in the browser.">Selected projects</Title>
+        <Title path="~/vishnu/projects" color="sky" lead="Eleven things I built, each with one number that sums it up. Open any of them to see how it works and what went wrong on the way.">Selected projects</Title>
         <div className="grid pgrid">
           {projects.map((p, i) => (
             <Reveal key={p.slug} className="pcard-wrap" index={i} style={{ gridColumn: `span ${p.span}` }}>

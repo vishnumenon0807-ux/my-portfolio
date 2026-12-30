@@ -1,0 +1,36 @@
+.notes { margin-top: clamp(40px, 6vw, 72px); }
+.notes .tile { --c: inherit; }
+.notes h2 { font-size: clamp(30px, 3.6vw, 48px); margin-bottom: 22px; }
+.notes .tile + .grid, .notes > .rv + .grid { margin-top: 14px; }
+.notes h3 { font-size: 20px; color: var(--c); }
+.notes h3.ok { margin-top: 24px; color: var(--mint); }
+.notes p { margin: 10px 0 0; color: var(--body); max-width: 62ch; }
+.hard { grid-column: span 7; }
+.also { grid-column: span 5; }
+
+/* flow diagram */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; }
+.flow li { position: relative; padding: 14px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--rule)); border-radius: 8px; background: color-mix(in srgb, var(--c) 6%, var(--panel)); }
+.flow b { display: block; font: 700 15px/1.25 var(--sans); color: var(--ink); letter-spacing: -.01em; }
+.flow span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--mute); }
+.flow li:not(:last-child)::after { /* connector */
+  content: ""; position: absolute; left: 100%; top: 50%; width: 26px; height: 2px; background: color-mix(in srgb, var(--c) 45%, var(--rule));
+}
+.flow li:not(:last-child)::before { /* pulse */
+  content: ""; position: absolute; z-index: 1; left: 100%; top: calc(50% - 3px); width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 12px var(--c); opacity: 0;
+  animation: hop calc(var(--n) * .7s) linear infinite; animation-delay: calc(var(--i) * .7s);
+}
+@keyframes hop { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 12% { opacity: 1; translate: 18px 0; } 14%, 100% { opacity: 0; translate: 18px 0; } }
+@keyframes drop { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 12% { opacity: 1; translate: 0 14px; } 14%, 100% { opacity: 0; translate: 0 14px; } }
+
+.flow.column { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.flow.column li { padding: 11px 16px; display: flex; gap: 4px 14px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.flow.column span { margin: 0; }
+.flow.column li:not(:last-child)::after { left: 28px; top: 100%; width: 2px; height: 20px; }
+.flow.column li:not(:last-child)::before { left: 25px; top: 100%; animation-name: drop; }
+@media (max-width: 1000px) {
+  .flow:not(.column) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .flow:not(.column) li:not(:last-child)::after { left: 28px; top: 100%; width: 2px; height: 20px; }
+  .flow:not(.column) li:not(:last-child)::before { left: 25px; top: 100%; animation-name: drop; }
+}

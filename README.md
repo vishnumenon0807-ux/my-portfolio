@@ -1,6 +1,6 @@
 # Vishnu Menon portfolio
 
-My personal site: projects with live demos, skills, certificates and contact. Built with React 19, React Router and Vite, with plain CSS.
+My personal site: eleven projects with demos, diagrams and build notes, plus skills, certificates and contact, inside a 3D world you fly through. Built with React 19, React Router, three.js and Vite, with plain CSS.
 
 ## Run it
 
@@ -25,7 +25,17 @@ All the text lives in `src/data/`, so most updates never touch a component.
 | `skills.js` | skill groups (names must match the `skills` lists in `projects.js`) |
 | `certificates.js` | the featured certificate and the other certificate tiles |
 
-To add a project, add an entry to `projects.js` with a new `slug`. It gets a home card, a hero trace, a skills-map button and its own page at `/projects/<slug>`. Set `demo: null` if it has no demo.
+To add a project, add an entry to `projects.js` with a new `slug`. It gets a home card, a skills-map button, terminal commands and its own page at `/projects/<slug>`. The first six also get a trace in the hero. Set `demo: null` if it has no demo, and its page shows the `built.flow` diagram there instead. Keep the `span` values adding up to 12 per row (a test checks this).
+
+Its 3D object comes from `src/world/objects.js`: add a builder under the same slug, or it gets a plain default shape.
+
+## Terminal
+
+Click the `whoami` line in the hero or press the backtick key. Commands live in `src/lib/terminal.js`.
+
+## Link preview
+
+LinkedIn and WhatsApp show `public/og.jpg`. They need the full address of the site, so if it moves, change `VITE_SITE_URL` in `.env`.
 
 To replace the resume, overwrite `public/Vishnu_Menon_Resume.pdf`. To hide the download button, remove the `resume` line from `profile.js`.
 

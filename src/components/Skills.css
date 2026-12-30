@@ -15,10 +15,12 @@
 .plist button[aria-pressed="true"]::before { box-shadow: 0 0 10px var(--c); transform: rotate(45deg) scale(1.2); }
 
 .groups { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+/* six columns: 2 groups, then 3, then 1 + 1 */
+.groups > .grp { grid-column: span 2; }
+.groups > .grp:nth-child(-n + 2) { grid-column: span 3; }
+.groups > .grp:nth-child(7) { grid-column: span 4; }
+@media (max-width: 700px) { .groups > .grp:nth-child(n) { grid-column: 1 / -1; } }
 .grp { padding: 18px; }
-.grp:nth-child(1), .grp:nth-child(2) { grid-column: span 3; }
-.grp:nth-child(3), .grp:nth-child(4), .grp:nth-child(5) { grid-column: span 2; }
-.grp:nth-child(6) { grid-column: span 6; }
 .grp { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, var(--card)), var(--card) 60%); }
 .grp h3 { font: 600 13px/1 var(--mono); letter-spacing: 0; color: var(--c); margin-bottom: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }

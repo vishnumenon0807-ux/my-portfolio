@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects.js';
+import { projects as all } from '../data/projects.js';
 import { useReducedMotion } from '../hooks/motion.js';
 import { CountUp } from './motion.jsx';
 import { colour } from './fun.jsx';
 
-// One live trace per project, drawn on canvas. The Resource Monitor's trace
+const projects = all.slice(0, 6);
+
+// One live trace for each of the first six projects, drawn on canvas. The Resource Monitor's trace
 // throws an anomaly spike every few seconds, marked in the alert colour.
 // Each trace is drawn in its project's colour and gets brighter when you point at it.
 export default function TraceMonitor() {
@@ -112,7 +114,7 @@ export default function TraceMonitor() {
       <header>
         <strong>
           <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-          <i className="live" aria-hidden="true" />Six projects running
+          <i className="live" aria-hidden="true" />{all.length} projects running
         </strong>
         <span>Point at a line, click to open</span>
       </header>
@@ -135,6 +137,7 @@ export default function TraceMonitor() {
           </div>
         </Link>
       ))}
+      <a href="#projects" className="mon-more">{all.length - projects.length} more below <span aria-hidden="true">↓</span></a>
       <i ref={alertProbe} className="probe-alert" />
       <i ref={accProbe} className="probe-acc" />
     </section>

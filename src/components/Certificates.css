@@ -4,7 +4,7 @@
   grid-column: 1 / 8; grid-row: span 2; display: grid; gap: 22px; align-content: space-between;
   border: 1px solid transparent;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--b2) 8%, var(--card)), var(--card) 60%) padding-box,
+    linear-gradient(180deg, color-mix(in srgb, var(--b2) 8%, var(--card-solid)), var(--card-solid) 60%) padding-box,
     conic-gradient(from var(--a), var(--b1), var(--b2), var(--b3), var(--sun), var(--b1)) border-box;
   animation: spin 8s linear infinite;
 }

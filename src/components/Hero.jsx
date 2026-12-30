@@ -3,6 +3,7 @@ import { usePointerDepth, useScrollProgress } from '../hooks/motion.js';
 import TraceMonitor from './TraceMonitor.jsx';
 import { Magnetic } from './motion.jsx';
 import { Typed, useScramble } from './fun.jsx';
+import { openTerminal } from './Terminal.jsx';
 import './Hero.css';
 
 // The name decodes from random glyphs, one character at a time.
@@ -29,7 +30,7 @@ export default function Hero() {
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="wrap grid">
         <div className="hname">
-          <p className="cmd"><span className="prompt">vishnu@vit:~$</span> <Typed text="whoami" delay={150} /></p>
+          <p className="cmd"><button type="button" className="term-open" onClick={openTerminal}><span className="prompt">vishnu@vit:~$</span> <Typed text="whoami" delay={150} /> <em>Try the terminal</em></button></p>
           <Name />
           <p className="lede">{profile.lede}</p>
           <div className="ctas">
@@ -37,7 +38,7 @@ export default function Hero() {
             {profile.resume && <Magnetic href={`${base}${profile.resume}`} className="btn ghost" download strength={0.15}>Download resume</Magnetic>}
             <Magnetic href="#contact" className="btn ghost" strength={0.15}>Get in touch</Magnetic>
           </div>
-          <p className="hint field-hint">Move your pointer across the grid</p>
+          <p className="hint field-hint">Scroll to fly through, or press ` for the terminal</p>
         </div>
         <TraceMonitor />
         <div className="hfacts">
