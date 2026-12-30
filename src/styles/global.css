@@ -151,7 +151,7 @@ img { max-width: 100%; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--on); border-color: var(--ink); }
 
 .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; padding: 0; list-style: none; }
-.stack li { font: 500 12px/1.4 var(--mono); padding: 3px 8px; border: 1px solid var(--rule2); border-radius: 4px; color: var(--mute); }
+.stack li { display: inline-flex; align-items: center; gap: 7px; font: 500 12px/1.4 var(--mono); padding: 5px 9px 5px 7px; border: 1px solid var(--rule2); border-radius: 4px; color: var(--mute); }
 
 /* staggered reveal: each .rv waits var(--d), then tips up out of the page in 3D */
 .js .rv { opacity: 0; transform: perspective(1100px) translate3d(0, 40px, -90px) rotateX(12deg); transform-origin: 50% 100%; filter: blur(6px); transition: opacity .7s ease, transform .9s var(--ease), filter .7s ease; transition-delay: var(--d, 0s); }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { projects } from '../data/projects.js';
 import { Reveal } from './motion.jsx';
 import { Title, colour, useSpotlight } from './fun.jsx';
+import SkillIcon from './SkillIcon.jsx';
 import './ProjectGrid.css';
 
 function Card({ p, lead }) {
@@ -19,7 +20,7 @@ function Card({ p, lead }) {
       </div>
       <h3 className="z2">{p.title}</h3>
       <p className="z1">{p.summary}</p>
-      <ul className="stack z1">{p.stack.map((s, i) => <li key={s} className="st" style={{ '--i': i }}>{s}</li>)}</ul>
+      <ul className="stack z1">{p.stack.map((s, i) => <li key={s} className="st" style={{ '--i': i }}><SkillIcon name={s} />{s}</li>)}</ul>
       <span className="open z2">{p.live ? 'Open project and live app' : p.demo ? 'Open project and demo' : 'Open project'}<i aria-hidden="true">→</i></span>
     </Link>
   );

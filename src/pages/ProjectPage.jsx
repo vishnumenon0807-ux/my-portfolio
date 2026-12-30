@@ -6,6 +6,7 @@ import { demos } from '../demos/index.js';
 import { Reveal } from '../components/motion.jsx';
 import { colour } from '../components/fun.jsx';
 import BuildNotes, { Flow } from '../components/BuildNotes.jsx';
+import SkillIcon from '../components/SkillIcon.jsx';
 import Contact from '../components/Contact.jsx';
 import NotFound from './NotFound.jsx';
 import './ProjectPage.css';
@@ -40,7 +41,7 @@ export default function ProjectPage() {
                 <span>{p.metric.value}</span>
                 <small>{p.metric.label}</small>
               </div>
-              <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              <ul className="stack">{p.stack.map((s) => <li key={s}><SkillIcon name={s} />{s}</li>)}</ul>
               <ul className="pts">{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
               <div className="row">
                 {p.live && <a className="btn" href={p.live} target="_blank" rel="noreferrer">Open the live app <span className="arr" aria-hidden="true">↗</span></a>}

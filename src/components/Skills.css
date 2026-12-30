@@ -25,14 +25,14 @@
 .grp h3 { font: 600 13px/1 var(--mono); letter-spacing: 0; color: var(--c); margin-bottom: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags button {
-  min-height: 32px; padding: 0 10px; border: 1px solid var(--rule2); border-radius: 4px; background: transparent;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0 11px 0 9px; border: 1px solid var(--rule2); border-radius: 4px; background: transparent;
   color: var(--mute); font: 500 12.5px/1 var(--mono); cursor: pointer;
   transition: opacity .3s, background .3s, color .3s, border-color .3s, box-shadow .3s, transform .2s var(--spring);
 }
-.tags button.on { color: var(--on); background: var(--c); border-color: var(--c); box-shadow: 0 0 18px -4px var(--c); }
+.tags button.on { color: var(--ink); background: color-mix(in srgb, var(--c) 24%, var(--card-solid)); border-color: var(--c); box-shadow: 0 0 18px -4px var(--c); }
 .tags button:active { transform: scale(.94); }
-.tags button.dim { opacity: .45; }
-.tags button.dim:hover { opacity: 1; color: var(--ink); }
+.tags button.dim:hover { color: var(--ink); border-color: var(--c); }
 
 @media (max-width: 900px) { .plist { grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); } }
 @media (max-width: 600px) { .groups { grid-template-columns: minmax(0, 1fr); } .groups .grp { grid-column: 1 / -1; } }

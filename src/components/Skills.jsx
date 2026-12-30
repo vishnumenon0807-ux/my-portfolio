@@ -3,6 +3,7 @@ import { projects } from '../data/projects.js';
 import { skillGroups } from '../data/skills.js';
 import { Reveal } from './motion.jsx';
 import { Title, colour } from './fun.jsx';
+import SkillIcon from './SkillIcon.jsx';
 import './Skills.css';
 
 // Pick a project to light up its skills, or a skill to see which projects used it.
@@ -41,7 +42,7 @@ export default function Skills() {
                         aria-pressed={sel.type === 'skill' && sel.value === s}
                         onClick={() => setSel({ type: 'skill', value: s })}
                       >
-                        {s}
+                        <SkillIcon name={s} />{s}
                       </button>
                     );
                   })}

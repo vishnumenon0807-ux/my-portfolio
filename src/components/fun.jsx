@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion, useScrollCallback, useScrollProgress } from '../hooks/motion.js';
 import { skillGroups } from '../data/skills.js';
+import SkillIcon from './SkillIcon.jsx';
 import './fun.css';
 
 export const PALETTE = ['sky', 'grape', 'mint', 'sun', 'tang', 'pink', 'teal', 'coral'];
@@ -112,7 +113,7 @@ export function StackTicker() {
       <div className="ttrack" ref={track}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1}>
-            {all.map(({ s, c }) => <li key={s} style={{ '--c': colour(c) }}>{s}</li>)}
+            {all.map(({ s, c }) => <li key={s} style={{ '--c': colour(c) }}><SkillIcon name={s} />{s}</li>)}
           </ul>
         ))}
       </div>
