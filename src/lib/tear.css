@@ -1,0 +1,14 @@
+/* Torn paper page change, see tear.js. Sits under the header (z-index 20). */
+.tear { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.tear-half { position: absolute; inset: 0; will-change: transform; }
+.tear-half > *, .tear-rim > * { position: absolute; inset: 0; }
+.tear-rim { clip-path: inset(0 0 100% 0); }
+.tear-shade { background: rgba(0, 0, 0, .45); }
+.tear-edge { background: repeating-linear-gradient(97deg, #F6F3EC 0 2px, #E4DFD3 2px 3px, #FBF9F4 3px 6px); }
+.tear-print { isolation: isolate; overflow: hidden; background: var(--bg); }
+.tear-print > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tear-print > .flatbg { position: absolute; }
+.tear-page { position: absolute; left: 0; }
+/* a copy is a still picture */
+.tear-page *, .tear-page *::before, .tear-page *::after, .tear-print .flatbg * { animation: none !important; transition: none !important; }
+.tear-page * { backdrop-filter: none !important; }

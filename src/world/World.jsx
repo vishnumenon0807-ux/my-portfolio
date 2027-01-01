@@ -273,12 +273,15 @@ export default function World() {
     cv.classList.add('on');
     html.classList.add('gl'); // hides the still CSS grid
 
-    let raf = 0;
+    let raf = 0, t = 4;
+    // tear.js asks for a fresh frame right before it copies this canvas
+    const frame = () => draw(t, 0);
+    window.addEventListener('world:frame', frame);
     if (reduce) {
       redraw.current = () => draw(4, 1); // still picture, updated per page
       redraw.current();
     } else {
-      let last = performance.now(), t = 4;
+      let last = performance.now();
       const lagging = lagMeter();
       let told = false;
       const loop = (now) => {
@@ -297,6 +300,7 @@ export default function World() {
       cancelAnimationFrame(raf);
       redraw.current = null;
       window.removeEventListener('resize', resize);
+      window.removeEventListener('world:frame', frame);
       window.removeEventListener('pointermove', mouse);
       html.removeEventListener('pointerleave', leave);
       window.removeEventListener('touchstart', touch);

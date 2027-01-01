@@ -68,3 +68,11 @@ Other hosts (Netlify, Vercel, Cloudflare Pages) work too: build command `npm run
 ## 3D and 2D
 
 The header has a 3D / 2D switch for slower laptops. In 2D the three.js file is never downloaded and tilt, parallax and blur are off; the content is the same. The site offers 2D by itself when the 3D runs under 24 frames a second, and uses it without asking when the browser has no WebGL. The choice is saved in the visitor's browser. The code is in `src/hooks/view.js` and `src/components/ViewSwitch.jsx`.
+
+## Button sounds
+
+Buttons and links ring when you press them. The speaker button in the header mutes it. To change the notes or volume, or to start silent, edit the top of `src/lib/sound.js`.
+
+## Torn paper page change
+
+Pressing a link to a project copies the page onto a sheet, rips it in two and shows the project page underneath. It is in `src/lib/tear.js`; change `TIME` there for a faster or slower rip. It is skipped for visitors who turn motion off.

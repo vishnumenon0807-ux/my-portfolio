@@ -3,7 +3,9 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile.js';
 import { useTiltAll } from '../hooks/motion.js';
 import { setView, useView } from '../hooks/view.js';
-import { FlatBackground, LagPrompt, ViewSwitch } from './ViewSwitch.jsx';
+import { FlatBackground, LagPrompt, SoundButton, ViewSwitch } from './ViewSwitch.jsx';
+import { startSounds } from '../lib/sound.js';
+import { startTears } from '../lib/tear.js';
 import Terminal from './Terminal.jsx';
 import './Layout.css';
 
@@ -30,7 +32,7 @@ function ScrollManager() {
       const go = () => document.getElementById(id)?.scrollIntoView();
       requestAnimationFrame(() => requestAnimationFrame(go));
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); // no smooth scroll on a new page
     }
   }, [pathname, hash, key]);
   return null;
@@ -98,6 +100,8 @@ function Nav() {
 export default function Layout() {
   useTiltAll();
   const view = useView();
+  useEffect(() => startSounds(), []);
+  useEffect(() => startTears(), []);
   return (
     <>
       {view === '2d' ? <FlatBackground /> : <Suspense fallback={null}><World /></Suspense>}
@@ -105,7 +109,7 @@ export default function Layout() {
       <ScrollProgress />
       <div className="top">
         <Link to="/" className="brand"><span>vm</span>{profile.name}</Link>
-        <div className="top-end"><Nav /><ViewSwitch /></div>
+        <div className="top-end"><Nav /><ViewSwitch /><SoundButton /></div>
       </div>
       <Outlet />
       <LagPrompt />

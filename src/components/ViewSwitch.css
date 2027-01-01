@@ -4,6 +4,10 @@
 .vswitch button:hover { color: var(--ink); }
 .vswitch button[aria-pressed="true"] { color: var(--on); background: var(--b1); font-weight: 700; }
 
+.vswitch .snd { display: grid; place-items: center; min-width: 33px; padding: 0; }
+.vswitch .snd[aria-pressed="true"] { background: none; color: var(--b1); }
+.snd svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 .lag { position: fixed; z-index: 30; right: 20px; bottom: 20px; width: min(380px, calc(100vw - 32px)); padding: 18px; border: 1px solid var(--rule2); border-radius: 12px; background: var(--card-solid); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); animation: fade .3s ease; }
 .lag p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
 .lag b { display: block; color: var(--ink); margin-bottom: 4px; }
